@@ -2,7 +2,7 @@
 
 <img src="docs/assets/sala-banner.svg" alt="Sala de Aula - FAROL Interactive Learning Experience" width="100%">
 
-[![Versão](https://img.shields.io/badge/versão-2.0.0-2563eb?style=flat-square)](package.json)
+[![Versão](https://img.shields.io/badge/versão-2.1.0-2563eb?style=flat-square)](package.json)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Portal-0f766e?style=flat-square&logo=github)](https://alexsandsouza.github.io/saladeaula/)
 [![Publicação](https://github.com/alexsandsouza/saladeaula/actions/workflows/deploy.yml/badge.svg)](https://github.com/alexsandsouza/saladeaula/actions/workflows/deploy.yml)
 ![Visualizações do README](https://visitor-badge.laobi.icu/badge?page_id=alexsandsouza.saladeaula&left_text=Visitas&left_color=%23555555&right_color=%232563eb)
@@ -130,6 +130,10 @@ Para reproduzir o teste de navegador conforme o workflow, consulte [deploy.yml](
 - Os arquivos estáticos e o código-fonte continuam públicos. Não utilizar esta hospedagem para material confidencial.
 - Notas, favoritos e última posição são armazenados localmente, sem sincronização nem criptografia.
 - Para configurar a autenticação em outro projeto, consulte o [histórico técnico](docs/historico.md#login-exclusivo-no-github-pages).
+
+## FAROL Visual Learning Engine 2.1
+
+Piloto da aula OC 341 (29 slides): identidade visual própria inspirada em apresentações interativas, camadas clicáveis, mapas conceituais exploráveis, cartões de conceitos, fluxo de execução por etapas, marcos históricos selecionáveis, revelação individual e autoavaliação de conceitos. Preserva textos, referências, sequência original e simulações existentes. Os 104 slides das outras três aulas permanecem inalterados. Sem dependências adicionais. Os componentes estão em `src/components/VisualLearning.tsx` e os estilos em `src/visual-learning.css`. O progresso dos desafios é temporário, não constitui nota acadêmica. Os testes de navegador incluem as novas interações e a regressão das quatro aulas. Não inclui nesta versão arrastar e soltar, 3D ou reconstrução individual de todas as ilustrações.
 
 ## Roadmap
 
