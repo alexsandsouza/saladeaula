@@ -40,3 +40,7 @@ Plano PPC 2026, seis unidades, 31 objetos de conhecimento (OC 341 a OC 371). O O
 ## v1.3 - OC 341 revisado
 
 Aula 01 reconstruída com 29 slides na ordem da apresentação fornecida pelo professor. Duração sugerida: 100 min. Componentes nativos em React: revelação de respostas, simulação de leitura, cronologia e ilustrações vetoriais. A adaptação usa o conteúdo do PPTX e suas notas, não publica o arquivo ou suas fotografias de terceiros. Testes de navegador percorrem os 29 slides e interações.
+
+## v1.4 - Apresentação visual OC 341
+
+Canvas responsivo preenchendo a altura útil, composições por slide, fotos de referência do Wikimedia Commons com créditos e fallback vetorial, diagramas, gráficos e simulação animada com sete passos. O conteúdo e a ordem dos 29 slides seguem o PPTX fornecido. Fotografias substitutas são usadas quando não há licença conhecida para a imagem original. Os demais OCs continuam intactos.
