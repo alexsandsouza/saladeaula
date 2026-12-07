@@ -70,3 +70,8 @@ A autenticação está ativa no projeto saladeaula-dd66d. O acesso provisório f
 ## v1.7 - Aula 04 OC 344
 
 33 slides na sequência do PPTX animado: dispositivos, conversão A/D e D/A, velocidades logarítmicas, registradores de E/S, PCI e PCIe, chipset, polling, interrupções, DMA, pipeline e CPU superescalar. Simulações nativas, gráfico de ganho 3n/(n+2), atividades e referências. Ilustrações originais em SVG substituem fotos comerciais e figuras do livro; números de interface mantidos como referências históricas, com ressalva de desempenho real. As aulas anteriores e os menus recolhíveis foram preservados.
+
+
+## v2.0 — FAROL Interactive Learning Experience
+
+Design system minimalista em CSS, sem novas dependências. Central docente com busca de títulos e conceitos, favoritos, mapa navegável de quatro OCs, revisão por flashcards derivados dos textos das aulas, anotações por slide e cronômetro (somente enquanto o diálogo está aberto). Laboratórios: utilização da CPU e pipeline ideal parametrizáveis, com hipóteses explícitas. Navegação entre aulas ao final dos slides, retorno à última posição e preservação do modo apresentação. Notas, favoritos e posição são locais ao navegador, não sincronizados nem criptografados; não inserir dados sensíveis. Autenticação Firebase e conteúdo das quatro aulas permanecem inalterados. Testes de navegador cobrem os novos controles e os 133 slides. Não inclui nesta fase IA generativa, 3D, quadro branco, progresso por aluno ou sincronização de dados. Evolução incremental conforme SPECTION, sem ampliar dependências.
