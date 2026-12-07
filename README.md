@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/sala-banner.svg" alt="Sala de Aula — FAROL Interactive Learning Experience" width="100%">
+<img src="docs/assets/sala-banner.svg" alt="Sala de Aula - FAROL Interactive Learning Experience" width="100%">
 
 [![Versão](https://img.shields.io/badge/versão-2.0.0-2563eb?style=flat-square)](package.json)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Portal-0f766e?style=flat-square&logo=github)](https://alexsandsouza.github.io/saladeaula/)
