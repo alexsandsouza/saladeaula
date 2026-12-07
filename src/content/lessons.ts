@@ -1,3 +1,4 @@
+import {oc342} from './oc342';
 import type {Block} from '../components/Didactic';
 export type Slide={id:string;eyebrow:string;title:string;lead:string;source?:string;cards?:{title:string;body:string}[];flow?:string[];note?:string;blocks?:Block[];quiz?:{question:string;choices:string[];correct:number;explanation:string}};
 export type Lesson={id:string;oc:number;subject:string;title:string;duration:string;slides:Slide[]};
@@ -32,4 +33,4 @@ export const lessons:Lesson[]=[{id:'oc341',oc:341,subject:'Sistemas Operacionais
 {id:'discursivas',eyebrow:'Atividade de fixação 3 · Para entregar',title:'Questões discursivas',lead:'',cards:[{title:'Questão 1',body:'Quais os dois objetivos principais de um SO? Explique cada um com um exemplo.'},{title:'Questão 2',body:'Por que a abstração de recursos é importante para quem desenvolve aplicativos?'},{title:'Questão 3',body:'Compare as visões de máquina estendida e de gerenciador de recursos.'},{title:'Questão 4',body:'Escolha uma geração e explique como o hardware da época mudou o SO.'}],note:'Critérios: uso correto dos conceitos, exemplo pertinente e clareza.'},
 {id:'resumo',eyebrow:'Resumo da aula',title:'O que levar desta aula',lead:''},
 {id:'referencias',eyebrow:'Bibliografia',title:'Referências',lead:'',note:'Próxima aula · OC 342: tipos de SO - monoprogramáveis, multiprogramáveis e com múltiplos processadores.'}
-]}];
+ ]},oc342];

@@ -44,3 +44,7 @@ Aula 01 reconstruída com 29 slides na ordem da apresentação fornecida pelo pr
 ## v1.4 - Apresentação visual OC 341
 
 Canvas responsivo preenchendo a altura útil, composições por slide, fotos de referência do Wikimedia Commons com créditos e fallback vetorial, diagramas, gráficos e simulação animada com sete passos. O conteúdo e a ordem dos 29 slides seguem o PPTX fornecido. Fotografias substitutas são usadas quando não há licença conhecida para a imagem original. Os demais OCs continuam intactos.
+
+## v1.5 - Aula 02 OC 342
+
+39 slides conforme o PowerPoint do professor, com gráficos manipuláveis de utilização de CPU e Amdahl, diagramas de memória, SMP, UMA/NUMA, rede e clusters, animações de monotarefa/multitarefa, rodízio e comparação multicore, e atividades com revelação. As figuras bibliográficas foram redesenhadas, não copiadas; duas fotos alternativas do Wikimedia Commons são referenciadas com licença e fallback. Testes unitários e testes de navegador das duas aulas.
