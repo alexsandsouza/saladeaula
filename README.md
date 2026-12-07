@@ -15,7 +15,7 @@
 
 ## Visão geral
 
-**Sala de Aula** é um ambiente digital de aprendizagem desenvolvido pelo Prof. Alexsander Farias para apresentações universitárias interativas. Combina design instrucional, andragogia e aprendizagem ativa com recursos visuais e experimentação computacional, inspirado no Método FAROL - Formação e Aprendizagem com Recursos Orientados por IA.
+**Sala de Aula** é um ambiente digital de aprendizagem desenvolvido pelo Prof. Alexsand Farias para apresentações universitárias interativas. Combina design instrucional, andragogia e aprendizagem ativa com recursos visuais e experimentação computacional, inspirado no Método FAROL - Formação e Aprendizagem com Recursos Orientados por IA.
 
 | 4 aulas publicadas no código | 133 slides | 31 OCs previstos | 6 unidades curriculares |
 | :---: | :---: | :---: | :---: |
@@ -149,7 +149,7 @@ A evolução é incremental, seguindo os princípios do [SPECTION](https://githu
 
 ## Autoria
 
-**Prof. Alexsander Farias** — professor universitário, desenvolvedor de software e autor do Método FAROL.
+**Prof. Alexsand Farias** - professor universitário, desenvolvedor de software e autor do Método FAROL.
 
 [GitHub](https://github.com/alexsandsouza) · [Método FAROL](https://alexsandsouza.github.io/metodofarol/)
 
