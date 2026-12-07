@@ -135,10 +135,10 @@ Para reproduzir o teste de navegador conforme o workflow, consulte [deploy.yml](
 - [x] Currículo inicial e quatro aulas interativas
 - [x] Login Firebase e controle de sessão
 - [x] Design system 2.0 e central de ferramentas FAROL
-- [ ] 2.1 — Ampliação da biblioteca de componentes educacionais
-- [ ] 2.2 — Laboratórios avançados e visualização 3D
-- [ ] 2.3 — Aprendizagem ativa e revisão ampliada
-- [ ] 2.4 — Assistência pedagógica com inteligência artificial
+- [ ] 2.1 - Ampliação da biblioteca de componentes educacionais
+- [ ] 2.2 - Laboratórios avançados e visualização 3D
+- [ ] 2.3 - Aprendizagem ativa e revisão ampliada
+- [ ] 2.4 - Assistência pedagógica com inteligência artificial
 
 A evolução é incremental, seguindo os princípios do [SPECTION](https://github.com/alexsandsouza/spection) e evitando dependências desnecessárias.
 
