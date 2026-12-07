@@ -5,11 +5,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-24.04
@@ -34,9 +35,31 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist
+      - name: Confirmar disponibilidade do pacote na API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in {1..12}; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[] | select(.name == \"$ARTIFACT\" and .expired == false)] | length") || count=0
+            if [ "$count" = "1" ]; then
+              echo "Pacote exclusivo confirmado: $ARTIFACT"
+              sleep 5
+              exit 0
+            fi
+            echo "Tentativa $attempt: encontrados $count pacotes; aguardando sincronização."
+            sleep 5
+          done
+          echo "::error::Pacote não ficou disponível na API."
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verificar URL publicada no Chromium
         env:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
