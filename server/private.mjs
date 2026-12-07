@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { fileURLToPath } from 'node:url';
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
@@ -57,7 +58,7 @@ export function createPrivateServer({username,passwordHash,origin,distDir='dist'
   }catch{if(!res.headersSent)reply(res,400,'Não foi possível processar a solicitação','text/plain');else res.end();}
  });
 }
-if(process.argv[1]&&resolve(process.argv[1])===resolve(new URL(import.meta.url).pathname)){
+if(process.argv[1]&&resolve(process.argv[1])===resolve(fileURLToPath(import.meta.url))){
  const server=createPrivateServer({username:process.env.PROFESSOR_USER,passwordHash:process.env.PROFESSOR_PASSWORD_HASH,origin:process.env.APP_ORIGIN,distDir:process.env.DIST_DIR||'dist'});
  server.listen(Number(process.env.PORT||4173),'127.0.0.1',()=>console.log('Sala de Aula privada: servidor local iniciado.'));
 }
