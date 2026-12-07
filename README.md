@@ -5,6 +5,7 @@
 [![Versão](https://img.shields.io/badge/versão-2.0.0-2563eb?style=flat-square)](package.json)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Portal-0f766e?style=flat-square&logo=github)](https://alexsandsouza.github.io/saladeaula/)
 [![Publicação](https://github.com/alexsandsouza/saladeaula/actions/workflows/deploy.yml/badge.svg)](https://github.com/alexsandsouza/saladeaula/actions/workflows/deploy.yml)
+![Visualizações do README](https://visitor-badge.laobi.icu/badge?page_id=alexsandsouza.saladeaula&left_text=Visitas&left_color=%23555555&right_color=%232563eb)
 
 **Aprender, experimentar, refletir e aplicar.**
 
