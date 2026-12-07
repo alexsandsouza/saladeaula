@@ -3,12 +3,44 @@ import assert from 'node:assert/strict';
 const url=process.env.SITE_URL||'http://127.0.0.1:4173/saladeaula/';
 const browser=await chromium.launch({headless:true});
 try{let last;for(let attempt=0;attempt<4;attempt++){const page=await browser.newPage({viewport:{width:1280,height:720}});const errors=[];page.on('pageerror',e=>errors.push(e.message));try{
-const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});assert.ok(response?.ok());await page.getByRole('heading',{name:'Bem-vindo, professor!'}).waitFor({timeout:12000});assert.equal(await page.locator('article.slide').count(),0);const provisional=page.getByRole('button',{name:'Acessar aulas provisoriamente'});if(await provisional.isVisible()){await provisional.click();await page.locator('article.slide h1').waitFor({timeout:12000});await page.getByRole('button',{name:'Encerrar sessão'}).click();await page.getByRole('heading',{name:'Bem-vindo, professor!'}).waitFor();await provisional.click();}else{await page.getByRole('button',{name:'Entrar no ambiente'}).waitFor();assert.ok(await page.getByLabel('E-mail',{exact:true}).isEnabled());assert.ok(await page.getByLabel('Senha',{exact:true}).isEnabled());assert.equal(await page.locator('article.slide').count(),0);for(const viewport of [{width:1280,height:720},{width:1024,height:768}]){await page.setViewportSize(viewport);await page.goto(new URL('#oc344/intro',url).href);await page.waitForFunction(()=>document.querySelector('article h1')?.textContent?.includes('Entrada e Saída, Barramento e Pipelining'));for(let i=0;i<33;i++){await page.waitForTimeout(120);const b=await page.locator('article.slide').boundingBox();const f=await page.locator('.fit-frame').boundingBox();const footer=await page.locator('.controls').boundingBox();assert.ok(b&&f&&footer&&b.height>=f.height*.97&&b.y+b.height<=f.y+f.height+2&&footer.y+footer.height<=viewport.height+2,'OC344 slide '+(i+1)+' não cabe na tela');if(i<32)await page.getByRole('button',{name:'Próximo →'}).click();}}
-await page.goto(new URL('#oc344/sim-pipeline',url).href);await page.getByRole('button',{name:'Ver resultado'}).click();assert.match(await page.locator('.play342').innerText(),/12 ciclos/);assert.match(await page.locator('.play342').innerText(),/6 ciclos · 2×/);
-await page.goto(new URL('#oc344/ganho',url).href);await page.waitForFunction(()=>document.querySelector('.big342')?.textContent?.includes('2×'));
-await page.goto(new URL('#oc344/sim-es',url).href);await page.getByRole('button',{name:'Ver resultado'}).click();assert.match(await page.locator('.play342').innerText(),/uma interrupção no final/);
-await page.goto(new URL('#oc344/quiz',url).href);await page.getByRole('button',{name:/Revelar próxima resposta/}).click();assert.match(await page.locator('.oc-answer-slot').first().innerText(),/Pendrive: bloco/);
-assert.deepEqual(errors,[]);console.log('OK: login ativo; navegação autenticada requer conta real.');last=undefined;await page.close();break;}await page.locator('article.slide h1').waitFor({timeout:12000});assert.match(await page.locator('article.slide h1').innerText(),/Sistemas Operacionais: Conceitos/);await page.getByRole('button',{name:'Alternar tema'}).click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+// Em CI local, simule somente a API Firebase no navegador de testes.
+// Nenhum bypass ou credencial de teste é incorporado ao build publicado.
+const local=new URL(url).hostname==='127.0.0.1'&&!process.env.SITE_URL;
+if(local){
+ const uid='aswRkiQ0ckfuR9mFCoUXAHLVSHy1',now=Math.floor(Date.now()/1000);
+ const fakeEmail='professor@example.invalid';
+ const token=(id)=>Buffer.from(JSON.stringify({alg:'RS256',typ:'JWT'})).toString('base64url')+'.'+Buffer.from(JSON.stringify({sub:id,user_id:id,iat:now,auth_time:now,exp:now+3600,firebase:{sign_in_provider:'password'}})).toString('base64url')+'.test';
+ let current=uid;
+ await page.route(/https:\/\/identitytoolkit\.googleapis\.com\/v1\/accounts:/,async route=>{
+  const path=new URL(route.request().url()).pathname;
+  const response=(body,status=200)=>route.fulfill({status,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'},body:JSON.stringify(body)});
+  if(route.request().method()==='OPTIONS')return response({});
+  if(path.endsWith(':signInWithPassword')){
+   const body=route.request().postDataJSON();
+   if(body.password==='invalid-test')return response({error:{code:400,message:'INVALID_LOGIN_CREDENTIALS'}},400);
+   current=body.password==='other-test'?'unauthorized-test-user':uid;
+   return response({localId:current,email:fakeEmail,idToken:token(current),refreshToken:'test-refresh',expiresIn:'3600',registered:true});
+  }
+  if(path.endsWith(':lookup'))return response({users:[{localId:current,email:fakeEmail,emailVerified:true,providerUserInfo:[{providerId:'password',email:fakeEmail,federatedId:fakeEmail}],createdAt:String(Date.now()),lastLoginAt:String(Date.now())}]});
+  return response({error:{code:400,message:'INVALID_REQUEST'}},400);
+ });
+}
+const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});assert.ok(response?.ok());
+await page.getByRole('heading',{name:'Bem-vindo, professor!'}).waitFor({timeout:12000});
+await page.waitForFunction(()=>{const input=document.querySelector('#auth-email');return input&&!input.disabled;},{},{timeout:20000});
+assert.equal(await page.locator('article.slide').count(),0);
+assert.equal(await page.getByRole('button',{name:'Acessar aulas provisoriamente'}).count(),0);
+await page.goto(new URL('#oc344/intro',url).href);assert.equal(await page.locator('article.slide').count(),0);
+await page.goto(new URL('#oc341/intro',url).href);
+if(!local){assert.deepEqual(errors,[]);console.log('OK: produção exige login, inclusive por link direto. Login real requer a conta do professor.');last=undefined;await page.close();break;}
+const tryLogin=async password=>{await page.getByLabel('E-mail',{exact:true}).fill('professor@example.invalid');await page.getByLabel('Senha',{exact:true}).fill(password);await page.getByRole('button',{name:'Entrar no ambiente'}).click();};
+await tryLogin('invalid-test');await page.getByRole('alert').filter({hasText:'Não foi possível entrar'}).waitFor();assert.equal(await page.locator('article.slide').count(),0);
+await tryLogin('other-test');await page.getByRole('alert').filter({hasText:'Esta conta não está autorizada'}).waitFor();assert.equal(await page.locator('article.slide').count(),0);
+await tryLogin('correct-test');
+await page.locator('article.slide h1').waitFor({timeout:12000});
+await page.getByRole('button',{name:'Encerrar sessão'}).click();await page.getByRole('heading',{name:'Bem-vindo, professor!'}).waitFor();assert.equal(await page.locator('article.slide').count(),0);
+await tryLogin('correct-test');
+await page.locator('article.slide h1').waitFor({timeout:12000});assert.match(await page.locator('article.slide h1').innerText(),/Sistemas Operacionais: Conceitos/);await page.getByRole('button',{name:'Alternar tema'}).click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
 // Accordion regression: collapsing must keep the current slide and URL.
 const before=await page.locator('article h1').innerText();const hashBefore=new URL(page.url()).hash;
 await page.getByRole('button',{name:'Recolher slides do OC 341',exact:true}).click();assert.equal(await page.locator('#slides-oc-341').isVisible(),false);assert.equal(await page.locator('article h1').innerText(),before);assert.equal(new URL(page.url()).hash,hashBefore);
@@ -30,4 +62,9 @@ await page.goto(new URL('#oc343/sim-cache',url).href);await page.getByRole('butt
 await page.goto(new URL('#oc343/unidades',url).href);await page.waitForFunction(()=>document.querySelector('.big342')?.textContent?.includes('931'));
 await page.goto(new URL('#oc343/boot',url).href);await page.getByRole('button',{name:'Próxima etapa'}).click();assert.match(await page.locator('.sequence342 [role=status]').innerText(),/2\/5/);
 await page.goto(new URL('#oc343/quiz',url).href);await page.getByRole('button',{name:/Revelar próxima resposta/}).click();assert.match(await page.locator('.oc-answer-slot').first().innerText(),/instruções/);
+for(const viewport of [{width:1280,height:720},{width:1024,height:768}]){await page.setViewportSize(viewport);await page.goto(new URL('#oc344/intro',url).href);await page.waitForFunction(()=>document.querySelector('article h1')?.textContent?.includes('Entrada e Saída, Barramento e Pipelining'));for(let i=0;i<33;i++){await page.waitForTimeout(120);const b=await page.locator('article.slide').boundingBox();const f=await page.locator('.fit-frame').boundingBox();const footer=await page.locator('.controls').boundingBox();assert.ok(b&&f&&footer&&b.height>=f.height*.97&&b.y+b.height<=f.y+f.height+2&&footer.y+footer.height<=viewport.height+2,'OC344 slide '+(i+1)+' não cabe na tela');if(i<32)await page.getByRole('button',{name:'Próximo →'}).click();}}
+await page.goto(new URL('#oc344/sim-pipeline',url).href);await page.getByRole('button',{name:'Ver resultado'}).click();assert.match(await page.locator('.play342').innerText(),/12 ciclos/);assert.match(await page.locator('.play342').innerText(),/6 ciclos · 2×/);
+await page.goto(new URL('#oc344/ganho',url).href);await page.waitForFunction(()=>document.querySelector('.big342')?.textContent?.includes('2×'));
+await page.goto(new URL('#oc344/sim-es',url).href);await page.getByRole('button',{name:'Ver resultado'}).click();assert.match(await page.locator('.play342').innerText(),/uma interrupção no final/);
+await page.goto(new URL('#oc344/quiz',url).href);await page.getByRole('button',{name:/Revelar próxima resposta/}).click();assert.match(await page.locator('.oc-answer-slot').first().innerText(),/Pendrive: bloco/);
 assert.deepEqual(errors,[]);console.log('OK: '+url+' - 133 slides das quatro aulas em dois tamanhos de tela, tema, simulação e atividades.');last=undefined;await page.close();break;}catch(e){last=e;console.warn(e.message);await page.close();if(attempt<3)await new Promise(r=>setTimeout(r,4000));}}if(last)throw last;}finally{await browser.close();}
