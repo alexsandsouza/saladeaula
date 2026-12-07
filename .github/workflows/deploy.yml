@@ -24,9 +24,20 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Verificar aplicação em navegador antes do deploy
+        run: |
+          mkdir -p /tmp/sala-preview/saladeaula
+          cp -a dist/. /tmp/sala-preview/saladeaula/
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory /tmp/sala-preview &
+          npm run test:browser
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verificar URL publicada no Chromium
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: npm run test:browser

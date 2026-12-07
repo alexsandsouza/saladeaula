@@ -1,1 +1,18 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#101c33"/><meta name="description" content="Sala de Aula — conteúdos didáticos interativos"/><title>Sala de Aula | Prof. Alexsander Farias</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="theme-color" content="#101c33"/>
+<meta name="description" content="Sala de Aula — conteúdos didáticos interativos"/>
+<title>Sala de Aula | Prof. Alexsander Farias</title>
+<style>body{margin:0;font-family:Arial,sans-serif;background:#edf2f8;color:#182743}.boot{max-width:540px;margin:12vh auto;padding:24px;line-height:1.6}.boot h1{font-size:30px}.boot a,.boot button{color:#1546a0}.boot button{padding:10px 16px;border:1px solid #b8c8dc;background:white;border-radius:8px;font:inherit;cursor:pointer}</style>
+</head>
+<body>
+<div id="root"><main class="boot" id="startup"><h1>Sala de Aula</h1><p id="startup-status" role="status">Carregando o ambiente de aprendizagem...</p><noscript><p>Ative o JavaScript para acessar as aulas interativas.</p></noscript><button onclick="location.reload()">Recarregar página</button><p><a href="https://github.com/alexsandsouza/saladeaula">Repositório do projeto</a></p></main></div>
+<script>
+(function(){function failed(){var status=document.getElementById('startup-status');if(status)status.textContent='Não foi possível iniciar a aplicação. Recarregue a página ou tente abrir em uma janela anônima.';}window.addEventListener('error',function(e){if(e.target instanceof HTMLScriptElement || e.error)failed();},true);window.addEventListener('unhandledrejection',failed);setTimeout(failed,12000);})();
+</script>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

@@ -29,4 +29,11 @@ function App(){
  {slide.note&&<div className="note"><b>PARA REFLETIR</b><p>{slide.note}</p></div>}</article>
  <footer className="controls"><button disabled={index===0} onClick={()=>go(index-1)}>← Anterior</button><div className="progress"><span>Slide {index+1} de {total}</span><div role="progressbar" aria-label="Progresso da aula" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index+1}><i style={{width:((index+1)/total*100)+'%'}}/></div></div><button className="primary" disabled={index===total-1} onClick={()=>go(index+1)}>Próximo →</button></footer><p className="hint">Use as setas ← → do teclado para navegar · Esc para sair da apresentação</p></div></main></div>
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+class AppBoundary extends React.Component<{children:React.ReactNode},{failed:boolean}>{
+ state={failed:false};
+ static getDerivedStateFromError(){return {failed:true};}
+ componentDidCatch(error:Error){console.error('Falha na inicialização do Sala de Aula:',error);}
+ render(){return this.state.failed?<main className="boot" role="alert"><h1>Sala de Aula</h1><p>Ocorreu um erro ao abrir a aula. Você pode retornar à primeira aula sem perder os conteúdos.</p><button onClick={()=>{location.hash='';location.reload()}}>Reiniciar aplicação</button><p><a href="https://github.com/alexsandsouza/saladeaula">Repositório do projeto</a></p></main>:this.props.children;}
+}
+const root=document.getElementById('root');
+if(root)createRoot(root).render(<AppBoundary><App/></AppBoundary>);
