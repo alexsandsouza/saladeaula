@@ -9,6 +9,7 @@ export type Block =
  | {kind:'timeline';steps:{title:string;body:string}[]}
  | {kind:'illustration'}
  | {kind:'simulation'}
+ | {kind:'queue'}
  | {kind:'flashcard';question:string;answer:string}
  | {kind:'exercise';prompt:string;criteria:string[]};
 const icons:Record<string,ReactNode>={
@@ -43,6 +44,7 @@ function Simulation(){const [mode,setMode]=useState<'FCFS'|'RR'>('RR');const [qu
 function Photo({block:b}:{block:Extract<Block,{kind:'image'}>}){const [failed,setFailed]=useState(false);return <Frame label="Na prática · imagem real" icon="image"><figure className="photo-block">{failed?<div className="photo-fallback"><Icon name="monitor" size={44}/><p>Imagem indisponível. Consulte a fonte abaixo.</p></div>:<img src={b.src} alt={b.alt} loading="lazy" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>}<figcaption>{b.caption}<small>Foto: <a href={b.source} target="_blank" rel="noreferrer">{b.credit}</a> · <a href={b.license} target="_blank" rel="noreferrer">CC BY 3.0</a></small></figcaption></figure></Frame>}
 function Flash({question,answer}:{question:string;answer:string}){const [show,setShow]=useState(false);return <Frame label="Recuperação ativa" icon="bulb"><button className="flash" aria-expanded={show} onClick={()=>setShow(!show)}><span>{show?'RESPOSTA':'PENSE ANTES DE REVELAR'}</span><strong>{show?answer:question}</strong><small>{show?'Ocultar resposta':'Clique para revelar'}</small></button></Frame>}
 function Exercise({prompt,criteria}:{prompt:string;criteria:string[]}){const [value,setValue]=useState('');const [show,setShow]=useState(false);return <Frame label="Atividade aplicada" icon="code"><p className="exercise-prompt">{prompt}</p><textarea aria-label="Sua resposta de reflexão" rows={3} value={value} onChange={e=>setValue(e.target.value)} placeholder="Escreva sua reflexão (não é enviada nem armazenada)."/><button className="block-button" onClick={()=>setShow(!show)} aria-expanded={show}>{show?'Ocultar critérios':'Ver critérios de autoavaliação'}</button>{show&&<ul className="criteria">{criteria.map(c=><li key={c}>{c}</li>)}</ul>}</Frame>}
+function QueueDemo(){const [pending,setPending]=useState(['Relatório','Contrato','Planilha']);const [done,setDone]=useState<string[]>([]);const [serial,setSerial]=useState(4);return <Frame label="Simulação · fila FIFO" icon="layers"><div className="queue-demo"><div className="queue-list"><strong>Fila de impressão</strong>{pending.length?pending.map((p,i)=><span key={p} className={i===0?'queue-first':''}>{i===0?'Próximo: ':''}{p}</span>):<span>Fila vazia</span>}</div><div className="queue-printer"><Icon name="monitor" size={38}/><strong>Impressora</strong><span>Um trabalho por vez</span></div><div className="queue-list"><strong>Concluídos</strong>{done.map(p=><span key={p}>✓ {p}</span>)}{!done.length&&<span>Nenhum</span>}</div></div><div className="sim-actions"><button disabled={!pending.length} onClick={()=>{setDone([...done,pending[0]]);setPending(pending.slice(1))}}>Imprimir próximo</button><button disabled={pending.length+done.length>=6} onClick={()=>{setPending([...pending,'Documento '+serial]);setSerial(serial+1)}}>Adicionar trabalho</button><button onClick={()=>{setPending(['Relatório','Contrato','Planilha']);setDone([]);setSerial(4)}}>Reiniciar</button></div></Frame>}
 export function DidacticBlock({block:b}:{block:Block}){switch(b.kind){
  case 'illustration':return <Frame label="Infográfico · arquitetura em camadas" icon="layers"><Illustration/></Frame>;
  case 'image':return <Photo block={b}/>;
@@ -51,6 +53,7 @@ export function DidacticBlock({block:b}:{block:Block}){switch(b.kind){
  case 'mindmap':return <Frame label="Mapa mental" icon="layers"><div className="mindmap"><div className="mind-center"><Icon name="cpu" size={30}/>{b.center}</div><div className="mind-branches">{b.nodes.map((n,i)=><div key={n.title}><Icon name={['cpu','memory','folder','monitor'][i%4]}/><strong>{n.title}</strong><small>{n.body}</small></div>)}</div></div></Frame>;
  case 'timeline':return <Frame label="Sequência de eventos" icon="clock"><ol className="timeline">{b.steps.map((s,i)=><li key={s.title}><b>{i+1}</b><div><strong>{s.title}</strong><p>{s.body}</p></div></li>)}</ol></Frame>;
  case 'simulation':return <Simulation/>;
+ case 'queue':return <QueueDemo/>;
  case 'flashcard':return <Flash question={b.question} answer={b.answer}/>;
  case 'exercise':return <Exercise prompt={b.prompt} criteria={b.criteria}/>;
  }}

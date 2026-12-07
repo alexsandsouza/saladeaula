@@ -1,29 +1,10 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-const url=process.env.SITE_URL || 'http://127.0.0.1:4173/saladeaula/';
+const url=process.env.SITE_URL||'http://127.0.0.1:4173/saladeaula/';
 const browser=await chromium.launch({headless:true});
-try {
- let lastError;
- for(let attempt=0;attempt<6;attempt++){
-  const page=await browser.newPage();
-  const errors=[];
-  page.on('pageerror',e=>errors.push(e.message));
-  try {
-   const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
-   assert.ok(response?.ok(),'HTTP '+response?.status());
-   await page.locator('article.slide h1').waitFor({timeout:12000});
-   assert.match(await page.locator('article.slide h1').innerText(),/O que acontece/);
-   await page.getByRole('button',{name:'Próximo →'}).click();
-   assert.match(await page.locator('article.slide h1').innerText(),/O que vamos aprender/);
-   await page.getByRole('button',{name:'Alternar tema'}).click();
-   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
-   await page.goto(new URL('#so-intro/simulador',url).href);
-   await page.getByRole('button',{name:'+1 ms',exact:true}).click();
-   assert.match(await page.locator('.sim-stats').innerText(),/1 \/ 10 ms/);
-   assert.deepEqual(errors,[],'Erros JavaScript detectados');
-   console.log('OK: '+url+' — página, navegação, tema e simulador funcionam no Chromium.');
-   lastError=undefined;await page.close();break;
-  }catch(error){lastError=error;console.warn('Tentativa '+(attempt+1)+': '+error.message);await page.close();if(attempt<5)await new Promise(r=>setTimeout(r,5000));}
- }
- if(lastError)throw lastError;
-}finally{await browser.close();}
+try{let last;for(let attempt=0;attempt<4;attempt++){const page=await browser.newPage({viewport:{width:1280,height:720}});const errors=[];page.on('pageerror',e=>errors.push(e.message));try{
+const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});assert.ok(response?.ok());await page.locator('article.slide h1').waitFor({timeout:12000});assert.match(await page.locator('article.slide h1').innerText(),/Por que precisamos/);await page.getByRole('button',{name:'Alternar tema'}).click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+await page.getByRole('button',{name:'Apresentar'}).click();await page.locator('.shell.present').waitFor();
+for(const viewport of [{width:1280,height:720},{width:1024,height:768}]){await page.setViewportSize(viewport);await page.goto(new URL('#oc341/intro',url).href);await page.waitForFunction(()=>document.querySelector('article h1')?.textContent?.includes('Por que precisamos'));const next=page.getByRole('button',{name:'Próximo →'});for(let i=0;i<25;i++){await page.waitForTimeout(100);const b=await page.locator('article.slide').boundingBox();const footer=await page.locator('.controls').boundingBox();assert.ok(b&&footer&&b.y+b.height<=footer.y+2&&footer.y+footer.height<=viewport.height+2,'Slide '+(i+1)+' excede a tela em '+viewport.width+'x'+viewport.height);if(i<24)await next.click();}}
+await page.goto(new URL('#oc341/fila',url).href);await page.getByRole('button',{name:'Imprimir próximo'}).click();assert.match(await page.locator('.queue-list').last().innerText(),/Relatório/);await page.goto(new URL('#oc341/quiz',url).href);await page.getByRole('button',{name:'A · Abstração de recursos'}).click();assert.match(await page.locator('.quiz').innerText(),/esconder detalhes/);
+assert.deepEqual(errors,[]);console.log('OK: '+url+' — 25 slides em dois tamanhos de tela, tema, fila e quiz.');last=undefined;await page.close();break;}catch(e){last=e;console.warn(e.message);await page.close();if(attempt<3)await new Promise(r=>setTimeout(r,4000));}}if(last)throw last;}finally{await browser.close();}
