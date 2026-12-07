@@ -25,6 +25,6 @@ O repositório e o conteúdo são públicos. Não publique notas, gabaritos rest
 
 Menu lateral, navegação por teclado, tela cheia (quando suportada), tema claro/escuro, questões interativas, layout responsivo e links diretos por slide.
 
-## Versão 1.1 — biblioteca didática
+## Versão 1.1 - biblioteca didática
 
 Componentes em `src/components/Didactic.tsx`: infográfico SVG, tabela, gráfico, mapa mental, linha do tempo, fotografia com fonte/licença, flashcard, atividade reflexiva e simulador FCFS/Round Robin. Os blocos são declarados em `src/content/lessons.ts`. A aula de Sistemas Operacionais demonstra os componentes. `npm test` valida o motor do simulador (Node 22). A foto é carregada externamente do Wikimedia Commons, com fallback em caso de falha. A reflexão é temporária, sem envio de dados.
