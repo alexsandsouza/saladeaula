@@ -40,3 +40,5 @@
 @media(max-width:760px){.vl-split{grid-template-columns:1fr}.vl-card-grid,.vl-branches{grid-template-columns:repeat(2,minmax(0,1fr))!important}.vl-branches:before,.vl-branches button:before,.vl-steps button:after{display:none}.vl-steps,.vl-timeline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vl-detail,.vl-challenge-head{align-items:flex-start;flex-direction:column;gap:4px}}
 @media(max-width:420px){.vl-card-grid{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){.vl-progress i{transition:none}}
+
+.vl-oc341 .vl-challenge.oc-reveal{grid-template-rows:auto auto minmax(0,1fr) auto;align-content:center}.vl-oc341 .vl-challenge .oc-answer-grid{min-height:0}.vl-oc341 .vl-challenge .oc-answer{padding:8px 12px}.vl-oc341 .vl-challenge .oc-answer-slot{padding:8px 10px}.vl-oc341.oc-conceito .oc-photo{max-height:165px}.vl-oc341.oc-conceito .oc-photo img{max-height:116px;min-height:0;object-fit:contain}.vl-oc341.oc-conceito .oc-photo .oc-device{max-height:116px;min-height:0}.vl-oc341 .vl-card button:hover,.vl-oc341 .vl-stack button:hover,.vl-oc341 .vl-branches button:hover,.vl-oc341 .vl-timeline-grid button:hover{filter:brightness(.98)}
