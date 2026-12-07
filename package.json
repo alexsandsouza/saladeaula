@@ -1,12 +1,13 @@
 {
   "name": "saladeaula",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test tests/schedule.test.mjs"
   },
   "dependencies": {
     "react": "19.1.1",
