@@ -66,3 +66,7 @@ A tela de login usa Firebase Authentication com e-mail/senha, recuperação de s
 5. Teste login válido, inválido, conta não autorizada, recuperação e saída. O teste automatizado de publicação verifica a tela de login; quando ativo, os testes de navegação requerem validação autenticada adicional.
 
 Enquanto enabled for false, a tela informa que a autenticação está em configuração e permite acesso provisório às aulas. Quando true, não existe esse botão, e uma configuração incompleta bloqueia a interface. Nenhuma senha é definida no código.
+
+## v1.7 - Aula 04 OC 344
+
+33 slides na sequência do PPTX animado: dispositivos, conversão A/D e D/A, velocidades logarítmicas, registradores de E/S, PCI e PCIe, chipset, polling, interrupções, DMA, pipeline e CPU superescalar. Simulações nativas, gráfico de ganho 3n/(n+2), atividades e referências. Ilustrações originais em SVG substituem fotos comerciais e figuras do livro; números de interface mantidos como referências históricas, com ressalva de desempenho real. As aulas anteriores e os menus recolhíveis foram preservados.
