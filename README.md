@@ -52,3 +52,24 @@ Canvas responsivo preenchendo a altura útil, composições por slide, fotos de 
 ## v1.6 - Aula 03 OC 343
 
 32 slides do PPTX animado do professor, reconstruídos em React. Diagramas de barramentos, estrutura do SO, interrupções, hierarquia de memória, gráfico logarítmico de latências, conversão TB/GiB, cache LRU (sequência original com 70% de acertos), caminho do dado, E/S e boot, diagnóstico e atividades. As figuras dos livros foram redesenhadas; as fotos do PPTX não foram republicadas, e a foto alternativa da CSIRO possui crédito. Os valores históricos são mantidos como exemplos dos livros. Testes das três aulas.
+
+
+## Acesso exclusivo do professor (implantação privada)
+
+A opção C usa um servidor Node.js 22+, sem dependências adicionais. A tela de login é servida antes da aplicação e todos os arquivos compilados exigem sessão, inclusive JavaScript e CSS. A senha é verificada por hash scrypt com salt; a sessão usa cookie HttpOnly, SameSite=Strict e Secure em HTTPS, com duração de oito horas. Após dez falhas em dez minutos, o login fica temporariamente bloqueado. Reiniciar o servidor encerra as sessões.
+
+**Não confundir com GitHub Pages:** o Pages não executa o servidor Node. O endereço público atual e o código público continuam acessíveis enquanto existirem. Para acesso realmente exclusivo, hospede o servidor em ambiente privado, coloque o repositório em modo privado (ou mova o código para outro repositório privado), desative o Pages público e remova outras cópias públicas controladas pelo proprietário. Cópias feitas anteriormente por terceiros não podem ser revogadas.
+
+### Configuração (Linux/VPS)
+1. Execute `npm ci` (ou `npm install` se não houver lockfile), `npm test` e `npm run build`.
+2. Escolha uma senha forte e única. Gere o hash localmente, sem registrar a senha no Git:
+```bash
+read -rsp "Senha do professor: " PASS; echo
+printf '%s' "$PASS" | node -e 'const c=require("node:crypto");let p="";process.stdin.setEncoding("utf8");process.stdin.on("data",x=>p+=x);process.stdin.on("end",()=>{const s=c.randomBytes(16).toString("hex");console.log(s+":"+c.scryptSync(p,s,64).toString("hex"))})'
+unset PASS
+```
+3. Configure as variáveis no ambiente protegido do serviço (não no Git): `PROFESSOR_USER` (por exemplo professor), `PROFESSOR_PASSWORD_HASH` (resultado anterior), `APP_ORIGIN` (origem HTTPS real sem caminho ou barra final), `PORT` (4173 por padrão). Para teste local use `http://127.0.0.1:4173` como origem.
+4. Execute `node server/private.mjs`. Configure um proxy reverso HTTPS para encaminhar o caminho /saladeaula/ ao servidor 127.0.0.1:4173. Não exponha dist diretamente via Nginx/Apache/CDN. Desative cache de conteúdo privado.
+5. Teste o login, logout, acesso direto a assets sem sessão e as três aulas antes de desativar a publicação anterior. O endereço privado será a origem configurada seguida de /saladeaula/.
+
+O login não cria contas de estudantes, não oferece cadastro nem recuperação pública de senha; a senha pode ser substituída pelo administrador do servidor, reiniciando o serviço. A publicação atual não é alterada por esta branch.
