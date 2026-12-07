@@ -63,9 +63,9 @@ A tela de login usa Firebase Authentication com e-mail/senha, recuperação de s
 2. Em Authentication > Sign-in method, habilite Email/Password. Em Users, adicione a conta do professor com senha forte e copie seu UID. Não envie a senha ao GitHub.
 3. Em Authentication > Settings > Authorized domains, adicione alexsandsouza.github.io.
 4. Edite `src/auth-config.ts` com apiKey, authDomain, projectId, appId e professorUid; defina enabled: true e publique. Os dados de configuração Web e UID não são credenciais privadas.
-5. Teste login válido, inválido, conta não autorizada, recuperação e saída. O teste automatizado de publicação verifica a tela de login; quando ativo, os testes de navegação requerem validação autenticada adicional.
+5. Teste login válido, inválido, conta não autorizada, recuperação e saída. O CI local simula as respostas Firebase somente no navegador de testes para validar rejeição de senha incorreta, UID não autorizado, entrada, saída e navegação pelas quatro aulas. Em produção, o teste verifica a tela de login e o bloqueio de links diretos sem sessão. A validação com credenciais reais deve ser feita pelo professor.
 
-Enquanto enabled for false, a tela informa que a autenticação está em configuração e permite acesso provisório às aulas. Quando true, não existe esse botão, e uma configuração incompleta bloqueia a interface. Nenhuma senha é definida no código.
+A autenticação está ativa no projeto saladeaula-dd66d. O acesso provisório foi removido. Uma configuração incompleta bloqueia a interface. Nenhuma senha é definida no código.
 
 ## v1.7 - Aula 04 OC 344
 
