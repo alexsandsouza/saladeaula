@@ -52,3 +52,17 @@ Canvas responsivo preenchendo a altura útil, composições por slide, fotos de 
 ## v1.6 - Aula 03 OC 343
 
 32 slides do PPTX animado do professor, reconstruídos em React. Diagramas de barramentos, estrutura do SO, interrupções, hierarquia de memória, gráfico logarítmico de latências, conversão TB/GiB, cache LRU (sequência original com 70% de acertos), caminho do dado, E/S e boot, diagnóstico e atividades. As figuras dos livros foram redesenhadas; as fotos do PPTX não foram republicadas, e a foto alternativa da CSIRO possui crédito. Os valores históricos são mantidos como exemplos dos livros. Testes das três aulas.
+
+
+## Login exclusivo no GitHub Pages
+
+A tela de login usa Firebase Authentication com e-mail/senha, recuperação de senha e sessão por aba. Somente o UID do professor configurado pode abrir a interface. Não há cadastro pela interface. Os arquivos estáticos e o repositório público continuam acessíveis diretamente: não use para dados privados.
+
+### Ativar
+1. Crie um projeto dedicado em https://console.firebase.google.com/ e registre um aplicativo Web.
+2. Em Authentication > Sign-in method, habilite Email/Password. Em Users, adicione a conta do professor com senha forte e copie seu UID. Não envie a senha ao GitHub.
+3. Em Authentication > Settings > Authorized domains, adicione alexsandsouza.github.io.
+4. Edite `src/auth-config.ts` com apiKey, authDomain, projectId, appId e professorUid; defina enabled: true e publique. Os dados de configuração Web e UID não são credenciais privadas.
+5. Teste login válido, inválido, conta não autorizada, recuperação e saída. O teste automatizado de publicação verifica a tela de login; quando ativo, os testes de navegação requerem validação autenticada adicional.
+
+Enquanto enabled for false, a tela informa que a autenticação está em configuração e permite acesso provisório às aulas. Quando true, não existe esse botão, e uma configuração incompleta bloqueia a interface. Nenhuma senha é definida no código.
