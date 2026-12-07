@@ -1,77 +1,159 @@
-# Sala de Aula
+<div align="center">
 
-Ambiente de apresentações didáticas interativas do Prof. Alexsander Farias. React + Vite + TypeScript. Versão inicial demonstrativa, sem backend.
+<img src="docs/assets/sala-banner.svg" alt="Sala de Aula — FAROL Interactive Learning Experience" width="100%">
+
+[![Versão](https://img.shields.io/badge/versão-2.0.0-2563eb?style=flat-square)](package.json)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Portal-0f766e?style=flat-square&logo=github)](https://alexsandsouza.github.io/saladeaula/)
+[![Publicação](https://github.com/alexsandsouza/saladeaula/actions/workflows/deploy.yml/badge.svg)](https://github.com/alexsandsouza/saladeaula/actions/workflows/deploy.yml)
+
+**Aprender, experimentar, refletir e aplicar.**
+
+[**Acessar plataforma**](https://alexsandsouza.github.io/saladeaula/) · [**Método FAROL**](https://alexsandsouza.github.io/metodofarol/) · [**Histórico técnico**](docs/historico.md)
+
+</div>
+
+## Visão geral
+
+**Sala de Aula** é um ambiente digital de aprendizagem desenvolvido pelo Prof. Alexsander Farias para apresentações universitárias interativas. Combina design instrucional, andragogia e aprendizagem ativa com recursos visuais e experimentação computacional, inspirado no Método FAROL — Formação e Aprendizagem com Recursos Orientados por IA.
+
+| 4 aulas publicadas no código | 133 slides | 31 OCs previstos | 6 unidades curriculares |
+| :---: | :---: | :---: | :---: |
+
+> A interface exige autenticação do professor. O repositório e os arquivos estáticos do GitHub Pages permanecem públicos.
+
+## Experiência educacional
+
+| Recurso | Finalidade |
+| :--- | :--- |
+| 🎓 **Modo apresentação** | Tela cheia, navegação por teclado e ajuste à área disponível. |
+| 📖 **Modo estudo** | Busca de slides e consulta aos conteúdos. |
+| 🧭 **Mapas mentais** | Exploração navegável dos objetos de conhecimento. |
+| 🧪 **Laboratórios** | Simulações de CPU, pipeline, cache e outros conceitos das aulas. |
+| 🧠 **Revisão** | Flashcards, questões e recuperação ativa de conhecimento. |
+| 📝 **Anotações e favoritos** | Organização local dos materiais pelo professor. |
+| ⏱️ **Cronômetro** | Controle de tempo de atividades na central docente. |
+| 🌗 **Design responsivo** | Temas claro e escuro e menu recolhível. |
+
+## Conteúdo curricular
+
+Disciplina inicial: **Sistemas Operacionais**, com organização por unidades e objetos de conhecimento do PPC 2026.
+
+| OC | Aula | Slides |
+| :---: | :--- | ---: |
+| 341 | Conceitos iniciais, história e função dos sistemas operacionais | 29 |
+| 342 | Tipos de sistemas operacionais | 39 |
+| 343 | Hardware, software e memória | 32 |
+| 344 | Entrada e saída, barramento e pipelining | 33 |
+| | **Total** | **133** |
+
+Os demais objetos de conhecimento estão previstos no currículo e serão incorporados conforme os materiais forem preparados.
+
+## Método FAROL
+
+A estrutura pedagógica proposta conecta seis momentos de aprendizagem:
+
+```mermaid
+flowchart LR
+    A[Contextualizar] --> B[Compreender]
+    B --> C[Experimentar]
+    C --> D[Aplicar]
+    D --> E[Refletir]
+    E --> F[Consolidar]
+```
+
+A proposta utiliza analogias, explicações contextualizadas, gráficos, infográficos, mapas conceituais, atividades e simulações manipuláveis. Os recursos são escolhidos de acordo com a finalidade pedagógica, evitando excesso de estímulos.
+
+## Tecnologias
+
+<div align="center">
+
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![CSS3](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
+</div>
+
+```mermaid
+flowchart TD
+    U[Professor] --> A[Interface React]
+    A --> B[Firebase Authentication]
+    B --> A
+    A --> C[Central FAROL]
+    A --> D[Conteúdos e componentes didáticos]
+    C --> E[Armazenamento local]
+    D --> F[Simulações e recursos visuais]
+```
 
 ## Executar localmente
 
-```sh
+Requisito: Node.js 22 e npm.
+
+```bash
+git clone https://github.com/alexsandsouza/saladeaula.git
+cd saladeaula
 npm install
 npm run dev
+```
+
+```bash
+npm test
 npm run build
 npm run preview
 ```
 
-## Conteúdo
+O GitHub Actions executa testes unitários, compilação e validação em Chromium antes da publicação. O teste de navegador local usa respostas de autenticação simuladas exclusivamente no ambiente de testes; a produção requer a conta autorizada.
 
-Edite `src/content/lessons.ts` para cadastrar disciplinas, aulas, slides, conceitos, diagramas e perguntas. Os exemplos de Sistemas Operacionais e Engenharia de Software são demonstrativos. Use IDs estáveis para compartilhar links.
+Para reproduzir o teste de navegador conforme o workflow, consulte [deploy.yml](.github/workflows/deploy.yml).
 
-## Publicação
+## Organização do projeto
 
-Em Settings → Pages, selecione GitHub Actions. Em Actions → Publicar Sala de Aula, execute Run workflow caso necessário. O endereço previsto é https://alexsandsouza.github.io/saladeaula/.
+| Caminho | Responsabilidade |
+| :--- | :--- |
+| `src/content/` | Currículo e conteúdo das aulas |
+| `src/components/` | Componentes e recursos didáticos |
+| `src/AuthGate.tsx` | Autenticação e autorização na interface |
+| `src/auth-config.ts` | Configuração Web do Firebase |
+| `src/farol.css` | Design system e central docente |
+| `tests/` | Testes unitários e de navegador |
+| `docs/` | Documentação e identidade visual |
+| `.github/workflows/` | Integração e publicação contínuas |
 
-O repositório e o conteúdo são públicos. Não publique notas, gabaritos restritos, credenciais ou dados pessoais de estudantes. O tema é salvo localmente. A versão não possui login, banco de dados ou registro acadêmico.
+## Segurança e privacidade
 
-## Recursos
+- A autenticação Firebase utiliza e-mail e senha, sessão por aba e autorização de um UID específico na interface.
+- Não há cadastro público na interface nem senhas armazenadas no código.
+- Os arquivos estáticos e o código-fonte continuam públicos. Não utilizar esta hospedagem para material confidencial.
+- Notas, favoritos e última posição são armazenados localmente, sem sincronização nem criptografia.
+- Para configurar a autenticação em outro projeto, consulte o [histórico técnico](docs/historico.md#login-exclusivo-no-github-pages).
 
-Menu lateral, navegação por teclado, tela cheia (quando suportada), tema claro/escuro, questões interativas, layout responsivo e links diretos por slide.
+## Roadmap
 
-## Versão 1.1 - biblioteca didática
+- [x] Currículo inicial e quatro aulas interativas
+- [x] Login Firebase e controle de sessão
+- [x] Design system 2.0 e central de ferramentas FAROL
+- [ ] 2.1 — Ampliação da biblioteca de componentes educacionais
+- [ ] 2.2 — Laboratórios avançados e visualização 3D
+- [ ] 2.3 — Aprendizagem ativa e revisão ampliada
+- [ ] 2.4 — Assistência pedagógica com inteligência artificial
 
-Componentes em `src/components/Didactic.tsx`: infográfico SVG, tabela, gráfico, mapa mental, linha do tempo, fotografia com fonte/licença, flashcard, atividade reflexiva e simulador FCFS/Round Robin. Os blocos são declarados em `src/content/lessons.ts`. A aula de Sistemas Operacionais demonstra os componentes. `npm test` valida o motor do simulador (Node 22). A foto é carregada externamente do Wikimedia Commons, com fallback em caso de falha. A reflexão é temporária, sem envio de dados.
+A evolução é incremental, seguindo os princípios do [SPECTION](https://github.com/alexsandsouza/spection) e evitando dependências desnecessárias.
 
-## Validação de publicação
+## Autoria
 
-O CI executa testes unitários e um teste de navegação em Chromium sobre o build antes de publicar, seguido de uma verificação da URL publicada. Em caso de falha de inicialização, a página apresenta instruções de recuperação em vez de ficar vazia.
+**Prof. Alexsander Farias** — professor universitário, desenvolvedor de software e autor do Método FAROL.
 
-## v1.2 - Currículo de Sistemas Operacionais
+[GitHub](https://github.com/alexsandsouza) · [Método FAROL](https://alexsandsouza.github.io/metodofarol/)
 
-Plano PPC 2026, seis unidades, 31 objetos de conhecimento (OC 341 a OC 371). O OC 341 é a primeira aula, baseada nos quatro excertos fornecidos de Maziero, Silberschatz e Tanenbaum. Os demais OCs ficam como planejados até receber materiais. Os cursos compartilham o conteúdo. Não são publicados os PDFs nem o plano original. O modo desktop ajusta proporcionalmente o slide à altura disponível; em telas móveis o conteúdo flui com rolagem. A biblioteca anterior e o motor de escalonamento são mantidos para futuras aulas. Testes de navegador verificam 25 slides e os controles em duas resoluções.
+O acesso público ao repositório não implica licença de reutilização. As referências bibliográficas e créditos de materiais de terceiros devem ser respeitados.
 
-## v1.3 - OC 341 revisado
+---
 
-Aula 01 reconstruída com 29 slides na ordem da apresentação fornecida pelo professor. Duração sugerida: 100 min. Componentes nativos em React: revelação de respostas, simulação de leitura, cronologia e ilustrações vetoriais. A adaptação usa o conteúdo do PPTX e suas notas, não publica o arquivo ou suas fotografias de terceiros. Testes de navegador percorrem os 29 slides e interações.
+<div align="center">
 
-## v1.4 - Apresentação visual OC 341
+**Sala de Aula · Tecnologia a serviço da aprendizagem**
 
-Canvas responsivo preenchendo a altura útil, composições por slide, fotos de referência do Wikimedia Commons com créditos e fallback vetorial, diagramas, gráficos e simulação animada com sete passos. O conteúdo e a ordem dos 29 slides seguem o PPTX fornecido. Fotografias substitutas são usadas quando não há licença conhecida para a imagem original. Os demais OCs continuam intactos.
-
-## v1.5 - Aula 02 OC 342
-
-39 slides conforme o PowerPoint do professor, com gráficos manipuláveis de utilização de CPU e Amdahl, diagramas de memória, SMP, UMA/NUMA, rede e clusters, animações de monotarefa/multitarefa, rodízio e comparação multicore, e atividades com revelação. As figuras bibliográficas foram redesenhadas, não copiadas; duas fotos alternativas do Wikimedia Commons são referenciadas com licença e fallback. Testes unitários e testes de navegador das duas aulas.
-
-## v1.6 - Aula 03 OC 343
-
-32 slides do PPTX animado do professor, reconstruídos em React. Diagramas de barramentos, estrutura do SO, interrupções, hierarquia de memória, gráfico logarítmico de latências, conversão TB/GiB, cache LRU (sequência original com 70% de acertos), caminho do dado, E/S e boot, diagnóstico e atividades. As figuras dos livros foram redesenhadas; as fotos do PPTX não foram republicadas, e a foto alternativa da CSIRO possui crédito. Os valores históricos são mantidos como exemplos dos livros. Testes das três aulas.
-
-
-## Login exclusivo no GitHub Pages
-
-A tela de login usa Firebase Authentication com e-mail/senha, recuperação de senha e sessão por aba. Somente o UID do professor configurado pode abrir a interface. Não há cadastro pela interface. Os arquivos estáticos e o repositório público continuam acessíveis diretamente: não use para dados privados.
-
-### Ativar
-1. Crie um projeto dedicado em https://console.firebase.google.com/ e registre um aplicativo Web.
-2. Em Authentication > Sign-in method, habilite Email/Password. Em Users, adicione a conta do professor com senha forte e copie seu UID. Não envie a senha ao GitHub.
-3. Em Authentication > Settings > Authorized domains, adicione alexsandsouza.github.io.
-4. Edite `src/auth-config.ts` com apiKey, authDomain, projectId, appId e professorUid; defina enabled: true e publique. Os dados de configuração Web e UID não são credenciais privadas.
-5. Teste login válido, inválido, conta não autorizada, recuperação e saída. O CI local simula as respostas Firebase somente no navegador de testes para validar rejeição de senha incorreta, UID não autorizado, entrada, saída e navegação pelas quatro aulas. Em produção, o teste verifica a tela de login e o bloqueio de links diretos sem sessão. A validação com credenciais reais deve ser feita pelo professor.
-
-A autenticação está ativa no projeto saladeaula-dd66d. O acesso provisório foi removido. Uma configuração incompleta bloqueia a interface. Nenhuma senha é definida no código.
-
-## v1.7 - Aula 04 OC 344
-
-33 slides na sequência do PPTX animado: dispositivos, conversão A/D e D/A, velocidades logarítmicas, registradores de E/S, PCI e PCIe, chipset, polling, interrupções, DMA, pipeline e CPU superescalar. Simulações nativas, gráfico de ganho 3n/(n+2), atividades e referências. Ilustrações originais em SVG substituem fotos comerciais e figuras do livro; números de interface mantidos como referências históricas, com ressalva de desempenho real. As aulas anteriores e os menus recolhíveis foram preservados.
-
-
-## v2.0 — FAROL Interactive Learning Experience
-
-Design system minimalista em CSS, sem novas dependências. Central docente com busca de títulos e conceitos, favoritos, mapa navegável de quatro OCs, revisão por flashcards derivados dos textos das aulas, anotações por slide e cronômetro (somente enquanto o diálogo está aberto). Laboratórios: utilização da CPU e pipeline ideal parametrizáveis, com hipóteses explícitas. Navegação entre aulas ao final dos slides, retorno à última posição e preservação do modo apresentação. Notas, favoritos e posição são locais ao navegador, não sincronizados nem criptografados; não inserir dados sensíveis. Autenticação Firebase e conteúdo das quatro aulas permanecem inalterados. Testes de navegador cobrem os novos controles e os 133 slides. Não inclui nesta fase IA generativa, 3D, quadro branco, progresso por aluno ou sincronização de dados. Evolução incremental conforme SPECTION, sem ampliar dependências.
+</div>
