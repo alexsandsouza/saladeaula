@@ -3,7 +3,7 @@ export type Slide={id:string;eyebrow:string;title:string;lead:string;source?:str
 export type Lesson={id:string;oc:number;subject:string;title:string;duration:string;slides:Slide[]};
 const M='Maziero (2019), cap. 1';const S='Silberschatz, Galvin e Gagne (2015), §1.1';const T='Tanenbaum e Bos (2016), cap. 1';
 export const lessons:Lesson[]=[{id:'oc341',oc:341,subject:'Sistemas Operacionais',title:'Conceitos iniciais, História e Função dos Sistemas Operacionais',duration:'100 min',slides:[
-{id:'intro',eyebrow:'Tecnologia da Informação · Aula 01',title:'Sistemas Operacionais: Conceitos, História e Função',lead:'Unidade I — Introdução aos Sistemas Operacionais · Objeto de Conhecimento 341',source:'Prof. Alexsander Farias · 2 aulas de 50 minutos'},
+{id:'intro',eyebrow:'Tecnologia da Informação · Aula 01',title:'Sistemas Operacionais: Conceitos, História e Função',lead:'Unidade I - Introdução aos Sistemas Operacionais · Objeto de Conhecimento 341',source:'Prof. Alexsander Farias · 2 aulas de 50 minutos'},
 {id:'roteiro',eyebrow:'Roteiro de estudo',title:'Conteúdo Programático',lead:''},
 {id:'plano',eyebrow:'Design instrucional',title:'Objetivos de aprendizagem',lead:'Ao final desta aula, você será capaz de:'},
 {id:'problema',eyebrow:'Problematização',title:'Para começar a conversa',lead:'Você clica em “Salvar”. O que acontece até o arquivo chegar ao disco?'},
@@ -31,5 +31,5 @@ export const lessons:Lesson[]=[{id:'oc341',oc:341,subject:'Sistemas Operacionais
 {id:'associacao',eyebrow:'Atividade de fixação 2 · Associe',title:'Qual gerência do SO entra em ação?',lead:''},
 {id:'discursivas',eyebrow:'Atividade de fixação 3 · Para entregar',title:'Questões discursivas',lead:'',cards:[{title:'Questão 1',body:'Quais os dois objetivos principais de um SO? Explique cada um com um exemplo.'},{title:'Questão 2',body:'Por que a abstração de recursos é importante para quem desenvolve aplicativos?'},{title:'Questão 3',body:'Compare as visões de máquina estendida e de gerenciador de recursos.'},{title:'Questão 4',body:'Escolha uma geração e explique como o hardware da época mudou o SO.'}],note:'Critérios: uso correto dos conceitos, exemplo pertinente e clareza.'},
 {id:'resumo',eyebrow:'Resumo da aula',title:'O que levar desta aula',lead:''},
-{id:'referencias',eyebrow:'Bibliografia',title:'Referências',lead:'',note:'Próxima aula · OC 342: tipos de SO — monoprogramáveis, multiprogramáveis e com múltiplos processadores.'}
+{id:'referencias',eyebrow:'Bibliografia',title:'Referências',lead:'',note:'Próxima aula · OC 342: tipos de SO - monoprogramáveis, multiprogramáveis e com múltiplos processadores.'}
 ]}];

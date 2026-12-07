@@ -33,10 +33,10 @@ Componentes em `src/components/Didactic.tsx`: infográfico SVG, tabela, gráfico
 
 O CI executa testes unitários e um teste de navegação em Chromium sobre o build antes de publicar, seguido de uma verificação da URL publicada. Em caso de falha de inicialização, a página apresenta instruções de recuperação em vez de ficar vazia.
 
-## v1.2 — Currículo de Sistemas Operacionais
+## v1.2 - Currículo de Sistemas Operacionais
 
 Plano PPC 2026, seis unidades, 31 objetos de conhecimento (OC 341 a OC 371). O OC 341 é a primeira aula, baseada nos quatro excertos fornecidos de Maziero, Silberschatz e Tanenbaum. Os demais OCs ficam como planejados até receber materiais. Os cursos compartilham o conteúdo. Não são publicados os PDFs nem o plano original. O modo desktop ajusta proporcionalmente o slide à altura disponível; em telas móveis o conteúdo flui com rolagem. A biblioteca anterior e o motor de escalonamento são mantidos para futuras aulas. Testes de navegador verificam 25 slides e os controles em duas resoluções.
 
-## v1.3 — OC 341 revisado
+## v1.3 - OC 341 revisado
 
 Aula 01 reconstruída com 29 slides na ordem da apresentação fornecida pelo professor. Duração sugerida: 100 min. Componentes nativos em React: revelação de respostas, simulação de leitura, cronologia e ilustrações vetoriais. A adaptação usa o conteúdo do PPTX e suas notas, não publica o arquivo ou suas fotografias de terceiros. Testes de navegador percorrem os 29 slides e interações.
