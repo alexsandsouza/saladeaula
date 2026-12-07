@@ -48,3 +48,7 @@ Canvas responsivo preenchendo a altura útil, composições por slide, fotos de 
 ## v1.5 - Aula 02 OC 342
 
 39 slides conforme o PowerPoint do professor, com gráficos manipuláveis de utilização de CPU e Amdahl, diagramas de memória, SMP, UMA/NUMA, rede e clusters, animações de monotarefa/multitarefa, rodízio e comparação multicore, e atividades com revelação. As figuras bibliográficas foram redesenhadas, não copiadas; duas fotos alternativas do Wikimedia Commons são referenciadas com licença e fallback. Testes unitários e testes de navegador das duas aulas.
+
+## v1.6 - Aula 03 OC 343
+
+32 slides do PPTX animado do professor, reconstruídos em React. Diagramas de barramentos, estrutura do SO, interrupções, hierarquia de memória, gráfico logarítmico de latências, conversão TB/GiB, cache LRU (sequência original com 70% de acertos), caminho do dado, E/S e boot, diagnóstico e atividades. As figuras dos livros foram redesenhadas; as fotos do PPTX não foram republicadas, e a foto alternativa da CSIRO possui crédito. Os valores históricos são mantidos como exemplos dos livros. Testes das três aulas.
