@@ -37,9 +37,15 @@ const tryLogin=async password=>{await page.getByLabel('E-mail',{exact:true}).fil
 await tryLogin('invalid-test');await page.getByRole('alert').filter({hasText:'Não foi possível entrar'}).waitFor();assert.equal(await page.locator('article.slide').count(),0);
 await tryLogin('other-test');await page.getByRole('alert').filter({hasText:'Esta conta não está autorizada'}).waitFor();assert.equal(await page.locator('article.slide').count(),0);
 await tryLogin('correct-test');
-await page.locator('article.slide h1').waitFor({timeout:12000});
+await page.locator('.original-canvas img').waitFor({timeout:12000});
 await page.getByRole('button',{name:'Encerrar sessão'}).click();await page.getByRole('heading',{name:'Bem-vindo, professor!'}).waitFor();assert.equal(await page.locator('article.slide').count(),0);
 await tryLogin('correct-test');
+await page.locator('.original-canvas img').waitFor({timeout:12000});
+const originalManifest=await (await page.request.get(new URL('oc341-original/manifest.json',url).href)).json();
+assert.equal(originalManifest.slides.length,29);assert.equal(originalManifest.slides.reduce((n,s)=>n+s.frames.length,0),58);
+for(const slide of originalManifest.slides){for(let phase=0;phase<slide.frames.length;phase++){const frame=slide.frames[phase];await page.waitForFunction(image=>{const img=document.querySelector('.original-canvas img');return img?.getAttribute('src')===image&&img.complete&&img.naturalWidth>=1280&&img.naturalHeight>=720},frame.image);assert.equal(await page.locator('.original-canvas img').getAttribute('alt'),frame.text);if(slide.number<29||phase<slide.frames.length-1)await page.locator('.controls button').last().click();}}
+await page.goto(new URL('#oc341/intro',url).href);
+await page.getByRole('button',{name:'Versão FAROL',exact:true}).click();
 await page.locator('article.slide h1').waitFor({timeout:12000});assert.match(await page.locator('article.slide h1').innerText(),/Sistemas Operacionais: Conceitos/);await page.getByRole('button',{name:'Alternar tema'}).click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
 // Accordion regression: collapsing must keep the current slide and URL.
 const before=await page.locator('article h1').innerText();const hashBefore=new URL(page.url()).hash;
