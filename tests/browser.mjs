@@ -44,12 +44,21 @@ await page.locator('.original-canvas img').waitFor({timeout:12000});
 const originalManifest=await (await page.request.get(new URL('oc341-original/manifest.json',url).href)).json();
 assert.equal(originalManifest.slides.length,29);assert.equal(originalManifest.slides.reduce((n,s)=>n+s.frames.length,0),58);
 for(const slide of originalManifest.slides){for(let phase=0;phase<slide.frames.length;phase++){const frame=slide.frames[phase];await page.waitForFunction(image=>{const img=document.querySelector('.original-canvas img');return img?.getAttribute('src')===image&&img.complete&&img.naturalWidth>=1280&&img.naturalHeight>=720},frame.image);assert.equal(await page.locator('.original-canvas img').getAttribute('alt'),frame.text);if(slide.number<29||phase<slide.frames.length-1)await page.locator('.controls button').last().click();}}
+for(const [oc,count] of [[342,39],[343,32],[344,33],[345,37],[346,30]]){
+ await page.goto(new URL('#oc'+oc+'/intro',url).href);
+ const m=await (await page.request.get(new URL('oc'+oc+'-original/manifest.json',url).href)).json();assert.equal(m.slides.length,count);
+ for(const slide of m.slides)for(let phase=0;phase<slide.frames.length;phase++){
+  const frame=slide.frames[phase];await page.waitForFunction(image=>{const img=document.querySelector('.original-canvas img');return img?.getAttribute('src')===image&&img.complete&&img.naturalWidth>=1280&&img.naturalHeight>=720},frame.image);
+  assert.equal(await page.locator('.original-canvas img').getAttribute('alt'),frame.text);
+  if(slide.number<count||phase<slide.frames.length-1)await page.locator('.controls button').last().click();
+ }
+}
 await page.goto(new URL('#oc341/intro',url).href);
 assert.equal(await page.getByRole('button',{name:'PowerPoint original',exact:true}).count(),0);
 assert.equal(await page.getByRole('button',{name:'Versão FAROL',exact:true}).count(),0);
 // Test the FAROL fallback when the original deck is unavailable, without exposing a selector.
 await page.getByRole('button',{name:'Encerrar sessão'}).click();await page.getByRole('heading',{name:'Bem-vindo, professor!'}).waitFor();
-await page.route('**/oc341-original/manifest.json',route=>route.fulfill({status:200,contentType:'application/json',body:'{}'}));
+await page.route(/\/oc34[1-6]-original\/manifest\.json$/,route=>route.fulfill({status:200,contentType:'application/json',body:'{}'}));
 await tryLogin('correct-test');
 await page.locator('article.slide h1').waitFor({timeout:12000});assert.match(await page.locator('article.slide h1').innerText(),/Sistemas Operacionais: Conceitos/);await page.getByRole('button',{name:'Alternar tema'}).click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
 // Accordion regression: collapsing must keep the current slide and URL.
