@@ -45,7 +45,12 @@ const originalManifest=await (await page.request.get(new URL('oc341-original/man
 assert.equal(originalManifest.slides.length,29);assert.equal(originalManifest.slides.reduce((n,s)=>n+s.frames.length,0),58);
 for(const slide of originalManifest.slides){for(let phase=0;phase<slide.frames.length;phase++){const frame=slide.frames[phase];await page.waitForFunction(image=>{const img=document.querySelector('.original-canvas img');return img?.getAttribute('src')===image&&img.complete&&img.naturalWidth>=1280&&img.naturalHeight>=720},frame.image);assert.equal(await page.locator('.original-canvas img').getAttribute('alt'),frame.text);if(slide.number<29||phase<slide.frames.length-1)await page.locator('.controls button').last().click();}}
 await page.goto(new URL('#oc341/intro',url).href);
-await page.getByRole('button',{name:'Versão FAROL',exact:true}).click();
+assert.equal(await page.getByRole('button',{name:'PowerPoint original',exact:true}).count(),0);
+assert.equal(await page.getByRole('button',{name:'Versão FAROL',exact:true}).count(),0);
+// Test the FAROL fallback when the original deck is unavailable, without exposing a selector.
+await page.getByRole('button',{name:'Encerrar sessão'}).click();await page.getByRole('heading',{name:'Bem-vindo, professor!'}).waitFor();
+await page.route('**/oc341-original/manifest.json',route=>route.fulfill({status:200,contentType:'application/json',body:'{}'}));
+await tryLogin('correct-test');
 await page.locator('article.slide h1').waitFor({timeout:12000});assert.match(await page.locator('article.slide h1').innerText(),/Sistemas Operacionais: Conceitos/);await page.getByRole('button',{name:'Alternar tema'}).click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
 // Accordion regression: collapsing must keep the current slide and URL.
 const before=await page.locator('article h1').innerText();const hashBefore=new URL(page.url()).hash;
