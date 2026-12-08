@@ -2,7 +2,7 @@
 
 <img src="docs/assets/sala-banner.svg" alt="Sala de Aula - FAROL Interactive Learning Experience" width="100%">
 
-[![Versão](https://img.shields.io/badge/versão-2.1.0-2563eb?style=flat-square)](package.json)
+[![Versão](https://img.shields.io/badge/versão-2.2.0-2563eb?style=flat-square)](package.json)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Portal-0f766e?style=flat-square&logo=github)](https://alexsandsouza.github.io/saladeaula/)
 [![Publicação](https://github.com/alexsandsouza/saladeaula/actions/workflows/deploy.yml/badge.svg)](https://github.com/alexsandsouza/saladeaula/actions/workflows/deploy.yml)
 ![Visualizações do README](https://visitor-badge.laobi.icu/badge?page_id=alexsandsouza.saladeaula&left_text=Visitas&left_color=%23555555&right_color=%232563eb)
@@ -48,6 +48,14 @@ Disciplina inicial: **Sistemas Operacionais**, com organização por unidades e 
 | | **Total** | **133** |
 
 Os demais objetos de conhecimento estão previstos no currículo e serão incorporados conforme os materiais forem preparados.
+
+## OC 341 — PowerPoint original
+
+A Aula 01 abre, por padrão, no modo **PowerPoint original**, com os 29 slides do arquivo fornecido pelo professor, renderizados em 58 quadros WebP. Os quadros preservam a composição visual, textos, tabelas, figuras e referências; os grupos de revelação são avançados por clique ou teclado. Efeitos contínuos do PowerPoint são representados por etapas, não pela animação nativa.
+
+A opção **Versão FAROL** mantém os componentes educacionais interativos anteriores separados do original. Os demais objetos de conhecimento não foram modificados.
+
+O manifesto e os quadros estão em `public/oc341-original/`. A identidade SHA-256 do arquivo-fonte é registrada no manifesto. O GitHub Pages serve esses arquivos estáticos publicamente; as notas do apresentador e o arquivo PPTX não foram publicados.
 
 ## Método FAROL
 
